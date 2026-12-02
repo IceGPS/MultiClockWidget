@@ -15,18 +15,20 @@ import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.data.ClockSettings
 import com.icegps.multiclock.data.ZoneCatalog
-import java.util.Locale
+import com.icegps.multiclock.data.clockLocale
+import com.icegps.multiclock.data.withClockLanguage
 
 object ClockRemoteViews {
     fun build(context: Context, options: Bundle, appWidgetId: Int): RemoteViews {
         val settings = ClockPreferences.load(context)
+        val localized = context.withClockLanguage(settings.languageTag)
         val (widthDp, heightDp) = spanDp(context, options)
         val arrangement = LayoutPolicy.arrangement(settings.clockCount, widthDp, heightDp)
         val sizes = LayoutPolicy.textSizes(settings.clockCount, arrangement, widthDp, heightDp)
-        val locale = localeOf(context)
+        val locale = localized.clockLocale()
         val systemZone = ZoneCatalog.systemZoneId()
-        val timePattern = ClockFormats.timePattern(context, settings.use24Hour)
-        val datePattern = ClockFormats.datePattern(context)
+        val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
+        val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)
         val pending = openSettings(context, appWidgetId)
         val liftDate = settings.clockCount == ClockSettings.COUNT_FOUR
 
@@ -44,7 +46,7 @@ object ClockRemoteViews {
             root.addView(
                 slots[index],
                 cell(
-                    context = context,
+                    context = localized,
                     city = city,
                     zoneId = explicitZone,
                     timePattern = timePattern,
@@ -136,8 +138,4 @@ object ClockRemoteViews {
         return width to height
     }
 
-    private fun localeOf(context: Context): Locale {
-        val locales = context.resources.configuration.locales
-        return if (locales.isEmpty) Locale.getDefault() else locales[0]
-    }
 }

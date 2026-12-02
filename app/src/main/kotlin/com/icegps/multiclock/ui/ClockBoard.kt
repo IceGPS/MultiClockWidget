@@ -1,6 +1,5 @@
 package com.icegps.multiclock.ui
 
-import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,8 +22,6 @@ import androidx.compose.ui.unit.dp
 import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockSettings
 import com.icegps.multiclock.data.ZoneCatalog
-import java.util.Calendar
-import java.util.TimeZone
 
 @Composable
 fun ClockBoard(settings: ClockSettings, nowMillis: Long, modifier: Modifier = Modifier) {
@@ -32,8 +29,8 @@ fun ClockBoard(settings: ClockSettings, nowMillis: Long, modifier: Modifier = Mo
     val locale = context.resources.configuration.locales.let { list ->
         if (list.isEmpty) java.util.Locale.getDefault() else list[0]
     }
-    val timePattern = ClockFormats.timePattern(context, settings.use24Hour)
-    val datePattern = ClockFormats.datePattern(context)
+    val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
+    val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)
     val systemZone = ZoneCatalog.systemZoneId()
     Surface(
         modifier = modifier.fillMaxWidth(),
@@ -78,8 +75,8 @@ private fun BoardCell(
 ) {
     val zoneId = if (index == 0) systemZone else settings.zoneIdForClock(index, systemZone)
     val city = ZoneCatalog.cityName(zoneId, locale)
-    val time = formatAt(zoneId, timePattern, nowMillis)
-    val date = formatAt(zoneId, datePattern, nowMillis)
+    val time = formatAt(zoneId, timePattern, locale, nowMillis)
+    val date = formatAt(zoneId, datePattern, locale, nowMillis)
     val timeStyle = if (settings.clockCount == ClockSettings.COUNT_FOUR) {
         MaterialTheme.typography.headlineMedium
     } else {
@@ -118,8 +115,8 @@ private fun BoardCell(
     }
 }
 
-private fun formatAt(zoneId: String, pattern: String, nowMillis: Long): String {
-    val calendar = Calendar.getInstance(TimeZone.getTimeZone(zoneId))
-    calendar.timeInMillis = nowMillis
-    return DateFormat.format(pattern, calendar).toString()
+private fun formatAt(zoneId: String, pattern: String, locale: java.util.Locale, nowMillis: Long): String {
+    val formatter = android.icu.text.SimpleDateFormat(pattern, locale)
+    formatter.timeZone = android.icu.util.TimeZone.getTimeZone(zoneId)
+    return formatter.format(nowMillis)
 }

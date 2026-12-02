@@ -6,8 +6,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
@@ -22,7 +22,7 @@ import com.icegps.multiclock.ui.MultiClockTheme
 import com.icegps.multiclock.ui.SettingsScreen
 import com.icegps.multiclock.widget.WidgetUpdater
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     private var onPermissionResult: (Boolean) -> Unit = {}
 
     private val notificationPermission = registerForActivityResult(
@@ -75,6 +75,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        AppLocale.syncFromPlatform(this)
         if (needsNotificationPermission() && !hasNotificationPermission()) {
             val current = ClockPreferences.load(this)
             if (current.notificationEnabled) {
@@ -85,8 +86,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun apply(settings: ClockSettings): ClockSettings {
-        ClockPreferences.save(this, settings)
-        WidgetUpdater.refreshAll(this)
+        AppLocale.persist(this, settings)
         return ClockPreferences.load(this)
     }
 

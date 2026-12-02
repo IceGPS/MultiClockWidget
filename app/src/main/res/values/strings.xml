@@ -10,6 +10,11 @@
     <string name="hour_format">Time format</string>
     <string name="format_24">24-hour</string>
     <string name="format_12">12-hour</string>
+    <string name="language">Language</string>
+    <string name="language_system">Follow system</string>
+    <string name="date_style">Weekday &amp; month format</string>
+    <string name="date_style_abbreviated">Abbreviated</string>
+    <string name="date_style_full">Full</string>
     <string name="clocks_section">Cities</string>
     <string name="clock_number">%1$d</string>
     <string name="device_zone_hint">Follows this phone\'s time zone</string>

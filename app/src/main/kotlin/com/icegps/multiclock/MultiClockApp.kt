@@ -12,6 +12,7 @@ import com.icegps.multiclock.widget.WidgetUpdater
 class MultiClockApp : Application() {
     override fun onCreate() {
         super.onCreate()
+        AppLocale.syncFromPlatform(this)
         registerComponentCallbacks(object : ComponentCallbacks {
             override fun onConfigurationChanged(newConfig: Configuration) {
                 WidgetUpdater.refreshAll(this@MultiClockApp)

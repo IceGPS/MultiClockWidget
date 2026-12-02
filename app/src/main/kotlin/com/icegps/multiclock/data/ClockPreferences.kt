@@ -11,6 +11,8 @@ object ClockPreferences {
     private const val KEY_ZONE_3 = "zone_3"
     private const val KEY_ZONE_4 = "zone_4"
     private const val KEY_NOTIFICATION = "notification"
+    private const val KEY_LANGUAGE = "language_tag"
+    private const val KEY_DATE_STYLE = "date_style"
 
     fun load(context: Context): ClockSettings {
         val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -25,6 +27,8 @@ object ClockPreferences {
             use24Hour = prefs.getBoolean(KEY_USE_24, true),
             extraZoneIds = zones,
             notificationEnabled = prefs.getBoolean(KEY_NOTIFICATION, false),
+            languageTag = AppLanguages.normalize(prefs.getString(KEY_LANGUAGE, null)),
+            dateStyle = DateStyle.fromStored(prefs.getString(KEY_DATE_STYLE, null)),
         )
     }
 
@@ -41,6 +45,8 @@ object ClockPreferences {
             .putString(KEY_ZONE_3, zones[1])
             .putString(KEY_ZONE_4, zones[2])
             .putBoolean(KEY_NOTIFICATION, settings.notificationEnabled)
+            .putString(KEY_LANGUAGE, AppLanguages.normalize(settings.languageTag))
+            .putString(KEY_DATE_STYLE, settings.dateStyle.stored())
             .commit()
     }
 

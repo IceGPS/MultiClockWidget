@@ -33,7 +33,8 @@ Simplified Chinese (`zh-Hans-CN`): city names and the weekday/date come from the
 - Default is **2 clocks**. In the app, switch to **4**. Every placed widget updates immediately.
 - Default is **24-hour**. You can switch to **12-hour**. This is the app’s choice, not the system’s 12/24 setting.
 - Each cell is the city in small type, the time `HH:mm` in large type, then the weekday and date in small type.
-- Strings are provided for English and Chinese (`values`, `values-zh`, `values-zh-rCN`). Weekday and date use the locale’s best pattern, so Chinese reads like `12月3日周四` and English reads like `Thu, Dec 3`.
+- **Language** defaults to **Follow system**. You can choose **English** or **简体中文** (the only languages with string resources; each is listed in its own name). The same choice is registered with Android’s per-app language settings. City names, weekday, month, and widget strings follow it, and every placed widget refreshes immediately.
+- **Weekday & month format** defaults to **Abbreviated** (`Thu, Dec 3`, `12月3日 周四`). **Full** uses the longer names (`Thursday, December 3`, `12月3日 星期四`). A long full line stays on one line and ellipsizes; the type sizes do not change.
 - Colors follow light/dark. On Android 12 and newer they use the system dynamic colors (Material You).
 - Clock 1 does not store a zone. Its `TextClock` has no time zone set, so it tracks the system zone inside the launcher even if this app’s process is frozen. The label is the zone’s city name (for example 上海 for `Asia/Shanghai`).
 - Clocks 2–4 are chosen from a searchable list of IANA zones. Names come from ICU exemplar cities in the current language, and search also matches the English city and the zone id.
@@ -52,7 +53,7 @@ The debug APK is signed with the Android debug key. That is enough to install it
 2. Allow the installer. On HyperOS: **设置 → 隐私保护 → 特殊权限 → 安装未知应用**, then enable it for the Files app or the browser you used. The installer may run a security scan; choose **继续安装**.
 3. Open the app once if you want to change cities before adding the widget. Defaults are New York, London, and Tokyo for clocks 2–4. Clock 1 is always this phone.
 4. Add the widget on the **inner screen**: pinch the home screen with two fingers (or long-press an empty area) → **小部件** → search **安卓小部件** / **Android widgets** → **世界时钟** / **World clocks** → drag it onto the home screen. You can also use **添加到桌面** inside the app when the launcher allows pinning.
-5. Drag the edges to resize. Tap the widget to change the number of clocks, the hour format, or the cities.
+5. Drag the edges to resize. Tap the widget to change the number of clocks, the hour format, the language, the weekday and month format, or the cities.
 
 You do not need to turn off battery optimization. The clock ticks in the launcher via `TextClock`, so HyperOS freezing this app does not stop the time. If a **city name** is stale after you change language or fly to a new time zone, open the app once. The time on clock 1 is still the system time even in that case.
 
@@ -104,7 +105,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## 中文说明
 
-多城时钟是一个桌面小组件。默认 2 个时钟，可改为 4 个；默认 24 小时制，可改为 12 小时制。每一格上面是城市，中间是大号时间，下面是星期和日期。第一格永远是手机当前时区。其余城市在应用里搜索选择。界面语言跟随系统，至少包含简体中文和英文。深色模式和 Android 12 以上的动态取色会跟着系统走。
+多城时钟是一个桌面小组件。默认 2 个时钟，可改为 4 个；默认 24 小时制，可改为 12 小时制。每一格上面是城市，中间是大号时间，下面是星期和日期。第一格永远是手机当前时区。其余城市在应用里搜索选择。**语言**默认**跟随系统**，也可选手动的 **English** 和 **简体中文**（应用里已有字符串的语言，各自用自己的名字显示）。这个选择同时写入 Android 的应用语言设置。城市名、星期、月份和小部件文案都会跟着变，已添加的小组件会立刻刷新。**星期和月份格式**默认**缩写**（如 `Thu, Dec 3`、`12月3日 周四`），可改为**全称**（如 `Thursday, December 3`、`12月3日 星期四`）。全称太长时仍只显示一行并在末尾省略，字号不变。深色模式和 Android 12 以上的动态取色会跟着系统走。
 
 安装：把 `app-debug.apk` 拷到手机，在 **设置 → 隐私保护 → 特殊权限 → 安装未知应用** 里允许文件管理或浏览器安装，然后点安装。安全扫描出现时选择继续安装。
 
@@ -114,4 +115,4 @@ app/build/outputs/apk/debug/app-debug.apk
 
 锁屏：澎湃 OS 不允许第三方锁屏小组件，Android 5 之后手机也不再支持 keyguard 小组件。锁屏请用系统时钟，或在应用里打开「锁屏通知」（默认关闭）。应用顶部本身也是一块实时的多城时钟。
 
-时钟用 `TextClock` 在桌面进程里自己走字，不设定时闹钟，不联网。改时区或改语言后如果城市名没有马上更新，打开一次应用即可。第一格的时间即使应用被冻结也会跟着系统时区走。
+时钟用 `TextClock` 在桌面进程里自己走字，不设定时闹钟，不联网。在应用里改语言或星期格式后，所有小组件会马上刷新。如果是系统语言变了而城市名还没跟上，打开一次应用即可。第一格的时间即使应用被冻结也会跟着系统时区走。
