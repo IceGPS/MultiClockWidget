@@ -1,0 +1,51 @@
+package com.icegps.multiclock.data
+
+import android.content.Context
+import java.time.ZoneId
+
+object ClockPreferences {
+    private const val FILE = "multiclock_settings"
+    private const val KEY_COUNT = "clock_count"
+    private const val KEY_USE_24 = "use_24_hour"
+    private const val KEY_ZONE_2 = "zone_2"
+    private const val KEY_ZONE_3 = "zone_3"
+    private const val KEY_ZONE_4 = "zone_4"
+    private const val KEY_NOTIFICATION = "notification"
+
+    fun load(context: Context): ClockSettings {
+        val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        val defaults = ClockSettings.DEFAULT_EXTRA_ZONES
+        val zones = listOf(
+            sanitize(prefs.getString(KEY_ZONE_2, null), defaults[0]),
+            sanitize(prefs.getString(KEY_ZONE_3, null), defaults[1]),
+            sanitize(prefs.getString(KEY_ZONE_4, null), defaults[2]),
+        )
+        return ClockSettings(
+            clockCount = ClockSettings.normalizeCount(prefs.getInt(KEY_COUNT, ClockSettings.COUNT_TWO)),
+            use24Hour = prefs.getBoolean(KEY_USE_24, true),
+            extraZoneIds = zones,
+            notificationEnabled = prefs.getBoolean(KEY_NOTIFICATION, false),
+        )
+    }
+
+    fun save(context: Context, settings: ClockSettings) {
+        val defaults = ClockSettings.DEFAULT_EXTRA_ZONES
+        val zones = List(3) { index ->
+            sanitize(settings.extraZoneIds.getOrNull(index), defaults[index])
+        }
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(KEY_COUNT, ClockSettings.normalizeCount(settings.clockCount))
+            .putBoolean(KEY_USE_24, settings.use24Hour)
+            .putString(KEY_ZONE_2, zones[0])
+            .putString(KEY_ZONE_3, zones[1])
+            .putString(KEY_ZONE_4, zones[2])
+            .putBoolean(KEY_NOTIFICATION, settings.notificationEnabled)
+            .commit()
+    }
+
+    private fun sanitize(id: String?, fallback: String): String {
+        if (id != null && ZoneId.getAvailableZoneIds().contains(id)) return id
+        return fallback
+    }
+}

@@ -1,0 +1,61 @@
+package com.icegps.multiclock.widget
+
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+
+/**
+ * Class name is the widget's identity on the launcher. Do not rename it.
+ */
+class ClockWidgetProvider : AppWidgetProvider() {
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray,
+    ) {
+        for (id in appWidgetIds) {
+            WidgetUpdater.update(context, appWidgetManager, id, writeEditUri = true)
+        }
+        WidgetUpdater.syncNotification(context)
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle,
+    ) {
+        WidgetUpdater.update(
+            context,
+            appWidgetManager,
+            appWidgetId,
+            writeEditUri = false,
+            options = newOptions,
+        )
+    }
+
+    override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_LOCALE_CHANGED,
+            Intent.ACTION_DATE_CHANGED,
+            -> WidgetUpdater.refreshAll(context)
+            MIUI_APPWIDGET_UPDATE -> {
+                val ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS)
+                if (ids != null && ids.isNotEmpty()) {
+                    onUpdate(context, AppWidgetManager.getInstance(context), ids)
+                } else {
+                    WidgetUpdater.refreshAll(context)
+                }
+            }
+            else -> super.onReceive(context, intent)
+        }
+    }
+
+    companion object {
+        const val MIUI_APPWIDGET_UPDATE = "miui.appwidget.action.APPWIDGET_UPDATE"
+    }
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Multi Clock</string>
+    <string name="widget_name">World clocks</string>
+    <string name="widget_description">Two or four city clocks. The first follows this phone\'s time zone.</string>
+    <string name="settings_title">Multi Clock</string>
+    <string name="clock_count">Clocks</string>
+    <string name="count_2">2 clocks</string>
+    <string name="count_4">4 clocks</string>
+    <string name="hour_format">Time format</string>
+    <string name="format_24">24-hour</string>
+    <string name="format_12">12-hour</string>
+    <string name="clocks_section">Cities</string>
+    <string name="clock_number">%1$d</string>
+    <string name="device_zone_hint">Follows this phone\'s time zone</string>
+    <string name="zone_detail">%1$s</string>
+    <string name="choose_for_clock">City for clock %1$d</string>
+    <string name="search_zones">Search cities or time zones</string>
+    <string name="no_matches">No matching time zones</string>
+    <string name="zone_load_failed">Couldn\'t load the city list.</string>
+    <string name="back">Back</string>
+    <string name="selected_mark">Selected</string>
+    <string name="notification">Lock screen notification</string>
+    <string name="notification_hint">Shows live clocks in an ongoing notification. HyperOS does not allow third-party lock screen widgets.</string>
+    <string name="notification_denied">Notification permission was not granted.</string>
+    <string name="notification_channel_name">World clocks</string>
+    <string name="notification_channel_desc">Live city clocks on the lock screen and in the notification shade.</string>
+    <string name="home_screen_heading">On the home screen</string>
+    <string name="add_widget">Add to home screen</string>
+    <string name="add_widget_unsupported">This launcher can\'t pin widgets from an app. Add it from the home screen widget picker.</string>
+    <string name="how_to_add">Pinch the home screen, open Widgets, then Android widgets, and add World clocks. Drag the edges to resize. Two clocks sit side by side; four clocks use a 2×2 grid, so pull the widget taller.</string>
+    <string name="limits_heading">Cover screen and lock screen</string>
+    <string name="cover_note">On the MIX Fold 4, add the same widget on the cover screen while that display is on. The lock screen stays with the system clock, or with the notification above.</string>
+    <string name="version_footer">Version %1$s · no network, no ads</string>
+    <string name="cell_description">Clock for %1$s</string>
+    <string name="preview_city_local">Local</string>
+    <string name="preview_city_other">London</string>
+</resources>

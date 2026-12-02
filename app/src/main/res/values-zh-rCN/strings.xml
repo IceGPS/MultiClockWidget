@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">多城时钟</string>
+    <string name="widget_name">世界时钟</string>
+    <string name="widget_description">显示 2 个或 4 个城市的时间。第一格始终跟随手机当前时区。</string>
+    <string name="settings_title">多城时钟</string>
+    <string name="clock_count">时钟数量</string>
+    <string name="count_2">2 个</string>
+    <string name="count_4">4 个</string>
+    <string name="hour_format">时间制</string>
+    <string name="format_24">24 小时</string>
+    <string name="format_12">12 小时</string>
+    <string name="clocks_section">城市</string>
+    <string name="clock_number">%1$d</string>
+    <string name="device_zone_hint">跟随系统时区，改时区或旅行后自动更新</string>
+    <string name="zone_detail">%1$s</string>
+    <string name="choose_for_clock">为时钟 %1$d 选择城市</string>
+    <string name="search_zones">搜索城市或时区</string>
+    <string name="no_matches">没有匹配的时区</string>
+    <string name="zone_load_failed">城市列表加载失败。</string>
+    <string name="back">返回</string>
+    <string name="selected_mark">已选</string>
+    <string name="notification">锁屏通知</string>
+    <string name="notification_hint">用一条常驻通知显示各城时间。澎湃 OS 不允许第三方锁屏小组件。</string>
+    <string name="notification_denied">没有获得通知权限。</string>
+    <string name="notification_channel_name">世界时钟</string>
+    <string name="notification_channel_desc">在锁屏和通知栏显示各城市的时间。</string>
+    <string name="home_screen_heading">放到桌面</string>
+    <string name="add_widget">添加到桌面</string>
+    <string name="add_widget_unsupported">当前桌面不能从应用里直接添加小部件，请在桌面的小部件列表里添加。</string>
+    <string name="how_to_add">在桌面双指捏合，打开小部件，进入「安卓小部件」，添加「世界时钟」。拖动边缘可调整大小。两个时钟并排；四个时钟是 2×2，请把小部件拉高。</string>
+    <string name="limits_heading">外屏和锁屏</string>
+    <string name="cover_note">MIX Fold 4 外屏使用同一套桌面，外屏亮着时用同样的方式添加。锁屏请用系统时钟，或打开上面的通知。</string>
+    <string name="version_footer">版本 %1$s · 不联网、无广告</string>
+    <string name="cell_description">%1$s的时间</string>
+    <string name="preview_city_local">本机</string>
+    <string name="preview_city_other">伦敦</string>
+</resources>

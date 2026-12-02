@@ -1,0 +1,31 @@
+package com.icegps.multiclock.data
+
+/**
+ * Shared clock configuration. Clock 1 is always the phone's current zone and is
+ * not stored here. [extraZoneIds] holds clocks 2, 3, and 4, in that order.
+ */
+data class ClockSettings(
+    val clockCount: Int,
+    val use24Hour: Boolean,
+    val extraZoneIds: List<String>,
+    val notificationEnabled: Boolean,
+) {
+    fun zoneIdForClock(index: Int, systemZoneId: String): String {
+        if (index <= 0) return systemZoneId
+        val fallback = DEFAULT_EXTRA_ZONES[(index - 1) % DEFAULT_EXTRA_ZONES.size]
+        return extraZoneIds.getOrElse(index - 1) { fallback }
+    }
+
+    companion object {
+        const val COUNT_TWO = 2
+        const val COUNT_FOUR = 4
+
+        val DEFAULT_EXTRA_ZONES: List<String> = listOf(
+            "America/New_York",
+            "Europe/London",
+            "Asia/Tokyo",
+        )
+
+        fun normalizeCount(count: Int): Int = if (count >= COUNT_FOUR) COUNT_FOUR else COUNT_TWO
+    }
+}

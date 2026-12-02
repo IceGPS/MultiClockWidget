@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_background">#F4F1EA</color>
+    <color name="widget_time">#1C1B19</color>
+    <color name="widget_city">#5C5852</color>
+    <color name="widget_date">#5C5852</color>
+    <color name="widget_divider">#335C5852</color>
+    <color name="ic_launcher_background">#1E3A5F</color>
+    <color name="window_background">#F6F4F1</color>
+</resources>

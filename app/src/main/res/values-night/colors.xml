@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="widget_background">#24282E</color>
+    <color name="widget_time">#F3EEE6</color>
+    <color name="widget_city">#C8C2B8</color>
+    <color name="widget_date">#C8C2B8</color>
+    <color name="widget_divider">#33F3EEE6</color>
+    <color name="window_background">#121417</color>
+</resources>
