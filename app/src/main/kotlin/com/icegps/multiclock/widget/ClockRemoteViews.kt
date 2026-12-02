@@ -4,7 +4,9 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
@@ -17,9 +19,71 @@ import com.icegps.multiclock.data.ZoneCatalog
 import java.util.Locale
 
 object ClockRemoteViews {
+    /**
+     * Spans (width, height) in dp for the four-clock size map. The launcher picks
+     * the largest entry that fits the real widget, so a short cell gets the
+     * compact type instead of the size we last saw in [AppWidgetManager.getAppWidgetOptions].
+     */
+    private val FOUR_CLOCK_SPANS = listOf(
+        110 to 110,
+        180 to 110,
+        240 to 110,
+        300 to 110,
+        360 to 110,
+        420 to 110,
+        500 to 110,
+        180 to 130,
+        240 to 130,
+        300 to 130,
+        360 to 130,
+        420 to 130,
+        500 to 130,
+        240 to 150,
+        300 to 150,
+        360 to 150,
+        420 to 150,
+        300 to 170,
+        360 to 180,
+        420 to 200,
+        480 to 240,
+        360 to 280,
+        420 to 320,
+        480 to 400,
+        560 to 480,
+        120 to 280,
+        150 to 320,
+        170 to 400,
+        200 to 480,
+        220 to 360,
+    )
+
     fun build(context: Context, options: Bundle, appWidgetId: Int): RemoteViews {
         val settings = ClockPreferences.load(context)
-        val (widthDp, heightDp) = spanDp(context, options)
+        if (settings.clockCount == ClockSettings.COUNT_FOUR &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        ) {
+            val mapped = LinkedHashMap<SizeF, RemoteViews>()
+            for ((width, height) in FOUR_CLOCK_SPANS) {
+                mapped[SizeF(width.toFloat(), height.toFloat())] =
+                    render(context, settings, appWidgetId, width, height)
+            }
+            return RemoteViews(mapped)
+        }
+        val (widthDp, heightDp) = if (settings.clockCount == ClockSettings.COUNT_FOUR) {
+            smallestSpan(options)
+        } else {
+            spanDp(context, options)
+        }
+        return render(context, settings, appWidgetId, widthDp, heightDp)
+    }
+
+    private fun render(
+        context: Context,
+        settings: ClockSettings,
+        appWidgetId: Int,
+        widthDp: Int,
+        heightDp: Int,
+    ): RemoteViews {
         val arrangement = LayoutPolicy.arrangement(settings.clockCount, widthDp, heightDp)
         val sizes = LayoutPolicy.textSizes(settings.clockCount, arrangement, widthDp, heightDp)
         val locale = localeOf(context)
@@ -73,7 +137,8 @@ object ClockRemoteViews {
         sizes: LayoutPolicy.TextSizes,
         pending: PendingIntent,
     ): RemoteViews {
-        val views = RemoteViews(context.packageName, R.layout.widget_cell)
+        val layout = if (sizes.compact) R.layout.widget_cell_compact else R.layout.widget_cell
+        val views = RemoteViews(context.packageName, layout)
         views.setTextViewText(R.id.city, city)
         views.setTextViewTextSize(R.id.city, TypedValue.COMPLEX_UNIT_SP, sizes.citySp)
         views.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_SP, sizes.timeSp)
@@ -98,6 +163,28 @@ object ClockRemoteViews {
         }
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         return PendingIntent.getActivity(context, appWidgetId, intent, flags)
+    }
+
+    /**
+     * Four-clock fallback before size mapping (API 26–30). [AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT]
+     * is the shorter bound, so type is chosen for the smallest height the launcher may apply.
+     */
+    private fun smallestSpan(options: Bundle): Pair<Int, Int> {
+        val minWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
+        val maxWidth = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, 0)
+        val minHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+        val maxHeight = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0)
+        val width = when {
+            minWidth > 0 -> minWidth
+            maxWidth > 0 -> maxWidth
+            else -> 300
+        }
+        val height = when {
+            minHeight > 0 -> minHeight
+            maxHeight > 0 -> maxHeight
+            else -> 160
+        }
+        return width to height
     }
 
     private fun spanDp(context: Context, options: Bundle): Pair<Int, Int> {
