@@ -7,7 +7,8 @@
     android:baselineAligned="false"
     android:gravity="center"
     android:orientation="horizontal"
-    android:padding="@dimen/widget_padding">
+    android:paddingHorizontal="@dimen/widget_padding"
+    android:paddingVertical="@dimen/widget_padding_vertical">
 
     <LinearLayout
         android:id="@+id/slot0"
