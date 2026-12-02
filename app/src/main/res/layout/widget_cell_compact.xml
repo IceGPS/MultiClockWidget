@@ -38,7 +38,7 @@
         android:maxLines="1"
         android:minHeight="0dp"
         android:textColor="@color/widget_time"
-        android:textSize="22sp" />
+        android:textSize="16sp" />
 
     <TextClock
         android:id="@+id/date"

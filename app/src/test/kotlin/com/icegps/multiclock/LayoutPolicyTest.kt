@@ -72,13 +72,15 @@ class LayoutPolicyTest {
     }
 
     @Test
-    fun shortFourClockShrinksTimeBeforeTheDate() {
+    fun fourClockTimeStaysSmallEnoughForAShortCell() {
         val roomy = LayoutPolicy.textSizes(4, LayoutPolicy.Arrangement.GRID, 360, 280)
-        val tight = LayoutPolicy.textSizes(4, LayoutPolicy.Arrangement.GRID, 320, 140)
+        val short = LayoutPolicy.textSizes(4, LayoutPolicy.Arrangement.GRID, 360, 130)
+        assertTrue(roomy.timeSp <= 16f)
+        assertTrue(short.timeSp <= 16f)
+        assertTrue(short.timeSp <= roomy.timeSp)
         assertEquals(11.5f, roomy.dateSp, 0.05f)
-        assertEquals(11.5f, tight.dateSp, 0.05f)
-        assertTrue(tight.timeSp < roomy.timeSp)
-        assertTrue(tight.timeSp < 24f)
+        assertEquals(11.5f, short.dateSp, 0.05f)
+        assertTrue(roomy.timeSp < 46f)
     }
 
     @Test

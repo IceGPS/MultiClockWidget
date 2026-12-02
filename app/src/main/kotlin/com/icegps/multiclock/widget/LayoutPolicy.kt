@@ -94,8 +94,10 @@ object LayoutPolicy {
         val safeHeight = heightDp.coerceAtLeast(48)
         val cellWidth = widthDp.coerceAtLeast(80).toFloat() / columns
         val cellHeight = safeHeight.toFloat() / rows
-        // Noticeably under the two-clock cap of 46sp, then shrink further if the cell is short.
-        val time = minOf(cellWidth * 0.30f, cellHeight * 0.46f).coerceIn(12f, FOUR_TIME_CAP_SP)
+        // The two-clock cell uses up to 46sp. A 4×2 cell is about half that tall, and the
+        // date was being sliced in half, so the time starts much smaller and then shrinks
+        // again before the date gives up any of its reserved line.
+        val time = minOf(cellWidth * 0.22f, cellHeight * 0.34f).coerceIn(11f, FOUR_TIME_CAP_SP)
         val city = (time * 0.40f).coerceIn(10f, 14f)
         val date = FOUR_DATE_SP
         val budget = fourClockTextBudgetDp(arrangement, safeHeight)
@@ -154,10 +156,13 @@ object LayoutPolicy {
 
     /** Slightly smaller than the two-clock date cap of 15sp. */
     private const val FOUR_DATE_SP = 11.5f
-    /** Well under the two-clock time cap of 46sp. */
-    private const val FOUR_TIME_CAP_SP = 26f
+    /**
+     * Small enough that city + time + date + 4dp still fit a short 4×2 cell
+     * (about two launcher rows) even if the host applies this size to a shorter span.
+     */
+    private const val FOUR_TIME_CAP_SP = 16f
     private const val DATE_FLOOR_SP = 9f
     private const val CITY_FLOOR_SP = 9f
-    private const val TIME_FLOOR_SP = 12f
+    private const val TIME_FLOOR_SP = 11f
     private const val TIME_LAST_RESORT_SP = 8f
 }
