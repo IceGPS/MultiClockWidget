@@ -40,7 +40,7 @@ Simplified Chinese (`zh-Hans-CN`): city names and the weekday/date come from the
 
 The time and the date are both `TextClock`s with that cell’s time zone. Android ticks them once a minute inside the launcher process. There is no repeating alarm. `updatePeriodMillis` is 0. The date line rolls over at midnight in that zone on the same minute tick that shows 00:00. Opening the app, changing a setting, or a time-zone / time / locale / date broadcast rewrites the city names and the format patterns.
 
-Two clocks sit side by side. Four clocks are a 2×2 grid. If you squeeze the widget very narrow and tall, the cells stack vertically so a short cover-screen span can still be read. Drag the edges to resize. For four clocks, a taller widget (about 4×4) is more comfortable. A short wide span still shows the whole weekday and date: that cell keeps padding under the date line (and the font’s own padding, so Chinese strokes and Latin descenders are not cut), and the time shrinks before the date does. On Android 12 and newer the launcher picks that compact layout from the widget’s real size.
+Two clocks sit side by side. Four clocks are a 2×2 grid. If you squeeze the widget very narrow and tall, the cells stack vertically so a short cover-screen span can still be read. Drag the edges to resize. For four clocks, a taller widget (about 4×4) is more comfortable; a wide 4×2 still fits, with smaller type.
 
 Tap the widget, or the app icon, to open settings. On Android 12 and newer the widget is also reconfigurable from the launcher. Settings are stored in `SharedPreferences` and applied to every instance.
 
@@ -108,7 +108,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 安装：把 `app-debug.apk` 拷到手机，在 **设置 → 隐私保护 → 特殊权限 → 安装未知应用** 里允许文件管理或浏览器安装，然后点安装。安全扫描出现时选择继续安装。
 
-添加到内屏：桌面双指捏合 → 小部件 → **安卓小部件** → **世界时钟**。也可以在应用里点 **添加到桌面**。拖动边缘改变大小。四个时钟建议拉高。格子较矮时，日期行下方留有空隙并保留字体内边距，先缩小时间，避免星期和日期被裁掉。
+添加到内屏：桌面双指捏合 → 小部件 → **安卓小部件** → **世界时钟**。也可以在应用里点 **添加到桌面**。拖动边缘改变大小。四个时钟建议拉高。
 
 外屏：MIX Fold 4 的外屏是完整桌面，不是单独的小封面接口。外屏亮着时用同样的步骤添加。没有专门的第三方外屏小组件接口。如果列表里没有，请搜索「安卓小部件」。
 
