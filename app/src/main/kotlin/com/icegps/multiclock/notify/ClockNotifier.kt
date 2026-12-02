@@ -19,6 +19,8 @@ import com.icegps.multiclock.R
 import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.data.ZoneCatalog
+import com.icegps.multiclock.data.clockLocale
+import com.icegps.multiclock.data.withClockLanguage
 
 object ClockNotifier {
     private const val CHANNEL_ID = "world_clocks"
@@ -26,13 +28,12 @@ object ClockNotifier {
 
     fun show(context: Context) {
         if (!canPost(context)) return
-        ensureChannel(context)
+        ensureChannel(context.withClockLanguage(ClockPreferences.load(context).languageTag))
         val settings = ClockPreferences.load(context)
+        val localized = context.withClockLanguage(settings.languageTag)
         val systemZone = ZoneCatalog.systemZoneId()
-        val pattern = ClockFormats.timePattern(context, settings.use24Hour)
-        val locale = context.resources.configuration.locales.let { list ->
-            if (list.isEmpty) java.util.Locale.getDefault() else list[0]
-        }
+        val pattern = ClockFormats.timePattern(localized.clockLocale(), settings.use24Hour)
+        val locale = localized.clockLocale()
         val clocks = (0 until settings.clockCount).map { index ->
             val zone = if (index == 0) null else settings.zoneIdForClock(index, systemZone)
             val labelZone = zone ?: systemZone
@@ -46,9 +47,9 @@ object ClockNotifier {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(lines(context, clocks.take(2), pattern))
-            .setCustomBigContentView(lines(context, clocks, pattern))
-            .setContentTitle(context.getString(R.string.app_name))
+            .setCustomContentView(lines(localized, clocks.take(2), pattern))
+            .setCustomBigContentView(lines(localized, clocks, pattern))
+            .setContentTitle(localized.getString(R.string.app_name))
             .setContentText(clocks.joinToString(" · ") { it.first })
             .setContentIntent(openApp(context))
             .build()

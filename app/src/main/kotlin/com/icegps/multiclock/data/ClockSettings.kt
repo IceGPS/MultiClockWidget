@@ -9,6 +9,8 @@ data class ClockSettings(
     val use24Hour: Boolean,
     val extraZoneIds: List<String>,
     val notificationEnabled: Boolean,
+    val languageTag: String = AppLanguages.FOLLOW_SYSTEM,
+    val dateStyle: DateStyle = DateStyle.ABBREVIATED,
 ) {
     fun zoneIdForClock(index: Int, systemZoneId: String): String {
         if (index <= 0) return systemZoneId

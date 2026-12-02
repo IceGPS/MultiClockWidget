@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButton
@@ -44,7 +45,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.icegps.multiclock.BuildConfig
 import com.icegps.multiclock.R
+import com.icegps.multiclock.data.AppLanguages
 import com.icegps.multiclock.data.ClockSettings
+import com.icegps.multiclock.data.DateStyle
 import com.icegps.multiclock.data.ZoneCatalog
 import com.icegps.multiclock.widget.ClockWidgetProvider
 import kotlinx.coroutines.delay
@@ -157,6 +160,45 @@ fun SettingsScreen(
                         )
                     }
                     Spacer(Modifier.height(20.dp))
+                    SectionLabel(stringResource(R.string.language))
+                    Surface(
+                        shape = MaterialTheme.shapes.large,
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                    ) {
+                        Column {
+                            LanguageChoice(
+                                label = stringResource(R.string.language_system),
+                                selected = settings.languageTag.isEmpty(),
+                                onClick = {
+                                    onSettings(settings.copy(languageTag = AppLanguages.FOLLOW_SYSTEM))
+                                },
+                            )
+                            for (choice in AppLanguages.manual) {
+                                LanguageChoice(
+                                    label = choice.nativeName,
+                                    selected = settings.languageTag == choice.tag,
+                                    onClick = { onSettings(settings.copy(languageTag = choice.tag)) },
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(20.dp))
+                    SectionLabel(stringResource(R.string.date_style))
+                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                        SegmentedButton(
+                            selected = settings.dateStyle == DateStyle.ABBREVIATED,
+                            onClick = { onSettings(settings.copy(dateStyle = DateStyle.ABBREVIATED)) },
+                            shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
+                            label = { Text(stringResource(R.string.date_style_abbreviated), maxLines = 1) },
+                        )
+                        SegmentedButton(
+                            selected = settings.dateStyle == DateStyle.FULL,
+                            onClick = { onSettings(settings.copy(dateStyle = DateStyle.FULL)) },
+                            shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2),
+                            label = { Text(stringResource(R.string.date_style_full), maxLines = 1) },
+                        )
+                    }
+                    Spacer(Modifier.height(20.dp))
                     SectionLabel(stringResource(R.string.clocks_section))
                     Surface(
                         shape = MaterialTheme.shapes.large,
@@ -258,6 +300,31 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun LanguageChoice(label: String, selected: Boolean, onClick: () -> Unit) {
+    ListItem(
+        onClick = onClick,
+        trailingContent = if (selected) {
+            { Text(stringResource(R.string.selected_mark)) }
+        } else {
+            null
+        },
+        colors = ListItemDefaults.colors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+        ),
+    ) {
+        Text(
+            text = label,
+            color = if (selected) {
+                MaterialTheme.colorScheme.primary
+            } else {
+                MaterialTheme.colorScheme.onSurface
+            },
+        )
     }
 }
 

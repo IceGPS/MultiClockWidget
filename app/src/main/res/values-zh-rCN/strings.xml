@@ -10,6 +10,11 @@
     <string name="hour_format">时间制</string>
     <string name="format_24">24 小时</string>
     <string name="format_12">12 小时</string>
+    <string name="language">语言</string>
+    <string name="language_system">跟随系统</string>
+    <string name="date_style">星期和月份格式</string>
+    <string name="date_style_abbreviated">缩写</string>
+    <string name="date_style_full">全称</string>
     <string name="clocks_section">城市</string>
     <string name="clock_number">%1$d</string>
     <string name="device_zone_hint">跟随系统时区，改时区或旅行后自动更新</string>
