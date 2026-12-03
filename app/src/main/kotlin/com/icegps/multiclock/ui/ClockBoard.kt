@@ -75,8 +75,8 @@ private fun BoardCell(
 ) {
     val zoneId = if (index == 0) systemZone else settings.zoneIdForClock(index, systemZone)
     val city = ZoneCatalog.cityName(zoneId, locale)
-    val time = formatAt(zoneId, timePattern, locale, nowMillis)
-    val date = formatAt(zoneId, datePattern, locale, nowMillis)
+    val time = ClockFormats.formatZoned(locale, timePattern, zoneId, nowMillis)
+    val date = ClockFormats.formatZoned(locale, datePattern, zoneId, nowMillis)
     val timeStyle = if (settings.clockCount == ClockSettings.COUNT_FOUR) {
         MaterialTheme.typography.headlineMedium
     } else {
@@ -115,8 +115,3 @@ private fun BoardCell(
     }
 }
 
-private fun formatAt(zoneId: String, pattern: String, locale: java.util.Locale, nowMillis: Long): String {
-    val formatter = android.icu.text.SimpleDateFormat(pattern, locale)
-    formatter.timeZone = android.icu.util.TimeZone.getTimeZone(zoneId)
-    return formatter.format(nowMillis)
-}

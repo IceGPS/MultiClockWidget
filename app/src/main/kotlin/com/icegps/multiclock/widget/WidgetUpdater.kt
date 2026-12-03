@@ -20,6 +20,7 @@ object WidgetUpdater {
             update(context, manager, id, writeEditUri = false)
         }
         syncNotification(context)
+        DateRollScheduler.schedule(context)
     }
 
     fun update(
@@ -36,6 +37,7 @@ object WidgetUpdater {
             if (writeEditUri) {
                 publishEditUri(manager, appWidgetId)
             }
+            DateRollScheduler.schedule(context)
         } catch (error: RuntimeException) {
             Log.e(TAG, "Widget $appWidgetId update failed", error)
         }

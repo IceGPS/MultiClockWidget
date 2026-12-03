@@ -2,6 +2,7 @@ package com.icegps.multiclock.data
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.LocaleList
 import java.util.Locale
 
 fun Context.withClockLanguage(languageTag: String): Context {
@@ -9,7 +10,7 @@ fun Context.withClockLanguage(languageTag: String): Context {
     if (tag.isEmpty()) return this
     val locale = Locale.forLanguageTag(tag)
     val config = Configuration(resources.configuration)
-    config.setLocale(locale)
+    config.setLocales(LocaleList(locale))
     config.setLayoutDirection(locale)
     return createConfigurationContext(config)
 }

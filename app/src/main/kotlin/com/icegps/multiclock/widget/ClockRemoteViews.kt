@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.RemoteViews
 import com.icegps.multiclock.MainActivity
 import com.icegps.multiclock.R
+import com.icegps.multiclock.data.AppLanguages
 import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.data.ClockSettings
@@ -25,7 +26,7 @@ object ClockRemoteViews {
         val (widthDp, heightDp) = spanDp(context, options)
         val arrangement = LayoutPolicy.arrangement(settings.clockCount, widthDp, heightDp)
         val sizes = LayoutPolicy.textSizes(settings.clockCount, arrangement, widthDp, heightDp)
-        val locale = localized.clockLocale()
+        val locale = AppLanguages.localeFor(settings.languageTag, localized.clockLocale())
         val systemZone = ZoneCatalog.systemZoneId()
         val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
         val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)
@@ -43,6 +44,12 @@ object ClockRemoteViews {
             val explicitZone = if (index == 0) null else settings.zoneIdForClock(index, systemZone)
             val labelZone = explicitZone ?: systemZone
             val city = ZoneCatalog.cityName(labelZone, locale)
+            val dateText = ClockFormats.formatZoned(
+                locale,
+                datePattern,
+                labelZone,
+                System.currentTimeMillis(),
+            )
             root.addView(
                 slots[index],
                 cell(
@@ -50,7 +57,7 @@ object ClockRemoteViews {
                     city = city,
                     zoneId = explicitZone,
                     timePattern = timePattern,
-                    datePattern = datePattern,
+                    dateText = dateText,
                     sizes = sizes,
                     pending = pending,
                     liftDate = liftDate,
@@ -74,7 +81,7 @@ object ClockRemoteViews {
         city: String,
         zoneId: String?,
         timePattern: String,
-        datePattern: String,
+        dateText: String,
         sizes: LayoutPolicy.TextSizes,
         pending: PendingIntent,
         liftDate: Boolean,
@@ -84,13 +91,11 @@ object ClockRemoteViews {
         views.setTextViewTextSize(R.id.city, TypedValue.COMPLEX_UNIT_SP, sizes.citySp)
         views.setTextViewTextSize(R.id.time, TypedValue.COMPLEX_UNIT_SP, sizes.timeSp)
         views.setTextViewTextSize(R.id.date, TypedValue.COMPLEX_UNIT_SP, sizes.dateSp)
+        views.setTextViewText(R.id.date, dateText)
         views.setCharSequence(R.id.time, "setFormat12Hour", timePattern)
         views.setCharSequence(R.id.time, "setFormat24Hour", timePattern)
-        views.setCharSequence(R.id.date, "setFormat12Hour", datePattern)
-        views.setCharSequence(R.id.date, "setFormat24Hour", datePattern)
         if (zoneId != null) {
             views.setString(R.id.time, "setTimeZone", zoneId)
-            views.setString(R.id.date, "setTimeZone", zoneId)
         }
         if (liftDate) {
             liftDateLine(views, sizes.dateSp)

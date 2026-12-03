@@ -19,6 +19,7 @@ class ClockWidgetProvider : AppWidgetProvider() {
             WidgetUpdater.update(context, appWidgetManager, id, writeEditUri = true)
         }
         WidgetUpdater.syncNotification(context)
+        DateRollScheduler.schedule(context)
     }
 
     override fun onAppWidgetOptionsChanged(
@@ -42,6 +43,9 @@ class ClockWidgetProvider : AppWidgetProvider() {
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_LOCALE_CHANGED,
             Intent.ACTION_DATE_CHANGED,
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            DateRollScheduler.ACTION_DATE_ROLL,
             -> WidgetUpdater.refreshAll(context)
             MIUI_APPWIDGET_UPDATE -> {
                 val ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS)

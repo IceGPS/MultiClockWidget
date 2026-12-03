@@ -40,4 +40,5 @@
     <string name="cell_description">Clock for %1$s</string>
     <string name="preview_city_local">Local</string>
     <string name="preview_city_other">London</string>
+    <string name="preview_date">Thu, Dec 3</string>
 </resources>
