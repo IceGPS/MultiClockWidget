@@ -66,6 +66,9 @@ object ClockNotifier {
         pattern: String,
     ): RemoteViews {
         val root = RemoteViews(context.packageName, R.layout.notification_list)
+        // Same reapply rule as the widget: without this, each update appends
+        // another row under the previous ones.
+        root.removeAllViews(R.id.lines)
         for ((city, zone) in clocks) {
             val line = RemoteViews(context.packageName, R.layout.notification_line)
             line.setTextViewText(R.id.city, city)

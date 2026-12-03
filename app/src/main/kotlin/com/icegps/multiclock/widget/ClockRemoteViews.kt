@@ -39,6 +39,15 @@ object ClockRemoteViews {
         }
         val root = RemoteViews(context.packageName, layout)
         val slots = intArrayOf(R.id.slot0, R.id.slot1, R.id.slot2, R.id.slot3)
+        // The launcher reapplies this RemoteViews onto the existing tree when the
+        // layout id is unchanged. addView would then append a new cell under the
+        // old one; the new cell is clipped and the old settings stay visible
+        // until the host inflates again (for example on fold). Clear every slot
+        // in this layout first, including slots this update will not refill.
+        val slotCount = if (arrangement == LayoutPolicy.Arrangement.ROW) 2 else slots.size
+        for (slot in slots.take(slotCount)) {
+            root.removeAllViews(slot)
+        }
         for (index in 0 until settings.clockCount) {
             val explicitZone = if (index == 0) null else settings.zoneIdForClock(index, systemZone)
             val labelZone = explicitZone ?: systemZone
