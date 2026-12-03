@@ -159,6 +159,22 @@ fun SettingsScreen(
                             label = { Text(stringResource(R.string.format_12)) },
                         )
                     }
+                    Spacer(Modifier.height(12.dp))
+                    Surface(
+                        shape = MaterialTheme.shapes.large,
+                        color = MaterialTheme.colorScheme.surfaceContainer,
+                    ) {
+                        ListItem(
+                            trailingContent = {
+                                Switch(
+                                    checked = settings.showSeconds,
+                                    onCheckedChange = { onSettings(settings.copy(showSeconds = it)) },
+                                )
+                            },
+                        ) {
+                            Text(stringResource(R.string.show_seconds))
+                        }
+                    }
                     Spacer(Modifier.height(20.dp))
                     SectionLabel(stringResource(R.string.language))
                     Surface(

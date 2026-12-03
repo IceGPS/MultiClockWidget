@@ -33,7 +33,7 @@ object ClockNotifier {
         val localized = context.withClockLanguage(settings.languageTag)
         val systemZone = ZoneCatalog.systemZoneId()
         val locale = context.resolvedClockLocale(settings.languageTag)
-        val pattern = ClockFormats.timePattern(locale, settings.use24Hour)
+        val pattern = ClockFormats.timePattern(locale, settings.use24Hour, settings.showSeconds)
         val clocks = (0 until settings.clockCount).map { index ->
             val zone = if (index == 0) null else settings.zoneIdForClock(index, systemZone)
             val labelZone = zone ?: systemZone
@@ -66,6 +66,9 @@ object ClockNotifier {
         pattern: String,
     ): RemoteViews {
         val root = RemoteViews(context.packageName, R.layout.notification_list)
+        // Same reapply rule as the widget: without this, each update appends
+        // another row under the previous ones.
+        root.removeAllViews(R.id.lines)
         for ((city, zone) in clocks) {
             val line = RemoteViews(context.packageName, R.layout.notification_line)
             line.setTextViewText(R.id.city, city)

@@ -4,10 +4,20 @@ import android.text.format.DateFormat
 import java.util.Locale
 
 object ClockFormats {
-    fun timePattern(locale: Locale, use24Hour: Boolean): String {
-        val skeleton = if (use24Hour) "Hm" else "hma"
+    fun timePattern(locale: Locale, use24Hour: Boolean, showSeconds: Boolean = false): String {
+        val skeleton = when {
+            use24Hour && showSeconds -> "Hms"
+            use24Hour -> "Hm"
+            showSeconds -> "hmsa"
+            else -> "hma"
+        }
         return DateFormat.getBestDateTimePattern(locale, skeleton).ifBlank {
-            if (use24Hour) "HH:mm" else "h:mm a"
+            when {
+                use24Hour && showSeconds -> "HH:mm:ss"
+                use24Hour -> "HH:mm"
+                showSeconds -> "h:mm:ss a"
+                else -> "h:mm a"
+            }
         }
     }
 

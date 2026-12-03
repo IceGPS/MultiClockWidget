@@ -11,6 +11,7 @@ data class ClockSettings(
     val notificationEnabled: Boolean,
     val languageTag: String = AppLanguages.FOLLOW_SYSTEM,
     val dateStyle: DateStyle = DateStyle.ABBREVIATED,
+    val showSeconds: Boolean = false,
 ) {
     fun zoneIdForClock(index: Int, systemZoneId: String): String {
         if (index <= 0) return systemZoneId
