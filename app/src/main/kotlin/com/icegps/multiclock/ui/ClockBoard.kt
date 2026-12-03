@@ -22,13 +22,12 @@ import androidx.compose.ui.unit.dp
 import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockSettings
 import com.icegps.multiclock.data.ZoneCatalog
+import com.icegps.multiclock.data.resolvedClockLocale
 
 @Composable
 fun ClockBoard(settings: ClockSettings, nowMillis: Long, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val locale = context.resources.configuration.locales.let { list ->
-        if (list.isEmpty) java.util.Locale.getDefault() else list[0]
-    }
+    val locale = context.resolvedClockLocale(settings.languageTag)
     val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
     val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)
     val systemZone = ZoneCatalog.systemZoneId()

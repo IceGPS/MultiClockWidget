@@ -59,4 +59,21 @@ class LocaleAndDateStyleTest {
         assertEquals(java.util.Locale.forLanguageTag("zh-CN"), AppLanguages.localeFor("zh-CN", system))
         assertEquals(java.util.Locale.ENGLISH, AppLanguages.localeFor("en", java.util.Locale.forLanguageTag("zh-CN")))
     }
+
+    @Test
+    fun followSystemUsesThePhoneLocaleNotTheStaleAppLocale() {
+        val system = java.util.Locale.ENGLISH
+        val app = java.util.Locale.forLanguageTag("zh-CN")
+        assertEquals(system, AppLanguages.resolveClockLocale("", system, app))
+        assertEquals(java.util.Locale.ENGLISH, AppLanguages.resolveClockLocale("en", system, app))
+        assertEquals(app, AppLanguages.resolveClockLocale("zh-CN", system, system))
+    }
+
+    @Test
+    fun stalePlatformLocaleDoesNotReplaceTheNewChoice() {
+        assertEquals(null, AppLanguages.adoptedPlatformTag("en", "zh-CN", "zh-CN"))
+        assertEquals(null, AppLanguages.adoptedPlatformTag("", "zh-CN", "zh-CN"))
+        assertEquals(null, AppLanguages.adoptedPlatformTag("en", null, "zh-CN"))
+        assertEquals("en", AppLanguages.adoptedPlatformTag("zh-CN", "zh-CN", "en"))
+    }
 }
