@@ -11,22 +11,21 @@ import android.view.View
 import android.widget.RemoteViews
 import com.icegps.multiclock.MainActivity
 import com.icegps.multiclock.R
-import com.icegps.multiclock.data.AppLanguages
 import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.data.ClockSettings
 import com.icegps.multiclock.data.ZoneCatalog
-import com.icegps.multiclock.data.clockLocale
+import com.icegps.multiclock.data.resolvedClockLocale
 import com.icegps.multiclock.data.withClockLanguage
 
 object ClockRemoteViews {
     fun build(context: Context, options: Bundle, appWidgetId: Int): RemoteViews {
         val settings = ClockPreferences.load(context)
         val localized = context.withClockLanguage(settings.languageTag)
+        val locale = context.resolvedClockLocale(settings.languageTag)
         val (widthDp, heightDp) = spanDp(context, options)
         val arrangement = LayoutPolicy.arrangement(settings.clockCount, widthDp, heightDp)
         val sizes = LayoutPolicy.textSizes(settings.clockCount, arrangement, widthDp, heightDp)
-        val locale = AppLanguages.localeFor(settings.languageTag, localized.clockLocale())
         val systemZone = ZoneCatalog.systemZoneId()
         val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
         val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)

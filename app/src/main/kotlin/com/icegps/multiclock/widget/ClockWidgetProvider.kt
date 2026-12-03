@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import com.icegps.multiclock.AppLocale
 
 /**
  * Class name is the widget's identity on the launcher. Do not rename it.
@@ -41,7 +42,11 @@ class ClockWidgetProvider : AppWidgetProvider() {
         when (intent.action) {
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_TIME_CHANGED,
-            Intent.ACTION_LOCALE_CHANGED,
+            -> WidgetUpdater.refreshAll(context)
+            Intent.ACTION_LOCALE_CHANGED -> {
+                AppLocale.syncFromPlatform(context)
+                WidgetUpdater.refreshAll(context)
+            }
             Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,

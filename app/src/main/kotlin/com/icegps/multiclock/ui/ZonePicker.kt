@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.icegps.multiclock.R
 import com.icegps.multiclock.data.ZoneCatalog
+import com.icegps.multiclock.data.resolvedClockLocale
 import com.icegps.multiclock.data.ZoneEntry
 import com.icegps.multiclock.data.ZoneSearch
 import kotlinx.coroutines.Dispatchers
@@ -39,14 +40,13 @@ import kotlinx.coroutines.withContext
 fun ZonePicker(
     clockNumber: Int,
     selectedZoneId: String,
+    languageTag: String,
     onBack: () -> Unit,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val locale = context.resources.configuration.locales.let { list ->
-        if (list.isEmpty) java.util.Locale.getDefault() else list[0]
-    }
+    val locale = context.resolvedClockLocale(languageTag)
     var query by rememberSaveable { mutableStateOf("") }
     var zones by remember { mutableStateOf<List<ZoneEntry>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }

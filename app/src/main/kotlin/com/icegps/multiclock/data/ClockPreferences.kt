@@ -12,6 +12,7 @@ object ClockPreferences {
     private const val KEY_ZONE_4 = "zone_4"
     private const val KEY_NOTIFICATION = "notification"
     private const val KEY_LANGUAGE = "language_tag"
+    private const val KEY_LANGUAGE_APPLIED = "language_tag_applied"
     private const val KEY_DATE_STYLE = "date_style"
 
     fun load(context: Context): ClockSettings {
@@ -47,6 +48,20 @@ object ClockPreferences {
             .putBoolean(KEY_NOTIFICATION, settings.notificationEnabled)
             .putString(KEY_LANGUAGE, AppLanguages.normalize(settings.languageTag))
             .putString(KEY_DATE_STYLE, settings.dateStyle.stored())
+            .commit()
+    }
+
+    /** Null until a locale has been seen on LocaleManager. Missing means "do not adopt". */
+    fun loadLastApplied(context: Context): String? {
+        val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+        if (!prefs.contains(KEY_LANGUAGE_APPLIED)) return null
+        return AppLanguages.normalize(prefs.getString(KEY_LANGUAGE_APPLIED, null))
+    }
+
+    fun saveLastApplied(context: Context, tag: String) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_LANGUAGE_APPLIED, AppLanguages.normalize(tag))
             .commit()
     }
 

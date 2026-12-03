@@ -16,11 +16,10 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.icegps.multiclock.MainActivity
 import com.icegps.multiclock.R
-import com.icegps.multiclock.data.AppLanguages
 import com.icegps.multiclock.data.ClockFormats
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.data.ZoneCatalog
-import com.icegps.multiclock.data.clockLocale
+import com.icegps.multiclock.data.resolvedClockLocale
 import com.icegps.multiclock.data.withClockLanguage
 
 object ClockNotifier {
@@ -33,7 +32,7 @@ object ClockNotifier {
         val settings = ClockPreferences.load(context)
         val localized = context.withClockLanguage(settings.languageTag)
         val systemZone = ZoneCatalog.systemZoneId()
-        val locale = AppLanguages.localeFor(settings.languageTag, localized.clockLocale())
+        val locale = context.resolvedClockLocale(settings.languageTag)
         val pattern = ClockFormats.timePattern(locale, settings.use24Hour)
         val clocks = (0 until settings.clockCount).map { index ->
             val zone = if (index == 0) null else settings.zoneIdForClock(index, systemZone)

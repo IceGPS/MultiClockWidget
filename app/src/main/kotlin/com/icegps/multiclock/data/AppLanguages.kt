@@ -17,8 +17,30 @@ object AppLanguages {
     )
 
     fun localeFor(tag: String?, system: Locale): Locale {
-        val normalized = normalize(tag)
-        return if (normalized.isEmpty()) system else Locale.forLanguageTag(normalized)
+        return resolveClockLocale(tag, system, system)
+    }
+
+    /**
+     * Follow system uses [systemLocale]. [appLocale] is the process configuration,
+     * which can still be the previous per-app locale, so it is never the result.
+     * An explicit tag is used as stored.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    fun resolveClockLocale(storedTag: String?, systemLocale: Locale, appLocale: Locale): Locale {
+        val normalized = normalize(storedTag)
+        if (normalized.isEmpty()) return systemLocale
+        return Locale.forLanguageTag(normalized)
+    }
+
+    /**
+     * The in-app preference wins while Android is still catching up. A platform
+     * tag is adopted only when it is neither the preference nor the last tag
+     * that actually landed in LocaleManager, which is a change from the system
+     * per-app language page.
+     */
+    fun adoptedPlatformTag(pref: String, lastApplied: String?, platform: String): String? {
+        if (lastApplied != null && platform != lastApplied && platform != pref) return platform
+        return null
     }
 
     fun normalize(tag: String?): String {

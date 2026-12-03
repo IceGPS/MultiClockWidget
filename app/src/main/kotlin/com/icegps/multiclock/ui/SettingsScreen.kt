@@ -49,6 +49,7 @@ import com.icegps.multiclock.data.AppLanguages
 import com.icegps.multiclock.data.ClockSettings
 import com.icegps.multiclock.data.DateStyle
 import com.icegps.multiclock.data.ZoneCatalog
+import com.icegps.multiclock.data.resolvedClockLocale
 import com.icegps.multiclock.widget.ClockWidgetProvider
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -76,9 +77,7 @@ fun SettingsScreen(
     LaunchedEffect(denialSignal) {
         if (denialSignal > 0) snackbarHostState.showSnackbar(deniedText)
     }
-    val locale = context.resources.configuration.locales.let { list ->
-        if (list.isEmpty) java.util.Locale.getDefault() else list[0]
-    }
+    val locale = context.resolvedClockLocale(settings.languageTag)
     val systemZone = ZoneCatalog.systemZoneId()
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -102,6 +101,7 @@ fun SettingsScreen(
                 ZonePicker(
                     clockNumber = picking + 1,
                     selectedZoneId = settings.zoneIdForClock(picking, systemZone),
+                    languageTag = settings.languageTag,
                     onBack = { picking = -1 },
                     onSelect = { zoneId ->
                         onSettings(settings.withZone(picking, zoneId))

@@ -17,6 +17,7 @@ class MultiClockApp : Application() {
         DateRollScheduler.schedule(this)
         registerComponentCallbacks(object : ComponentCallbacks {
             override fun onConfigurationChanged(newConfig: Configuration) {
+                AppLocale.syncFromPlatform(this@MultiClockApp)
                 WidgetUpdater.refreshAll(this@MultiClockApp)
             }
 
