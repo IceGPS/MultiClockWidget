@@ -3,6 +3,7 @@ package com.icegps.multiclock
 import android.app.Application
 import android.content.ComponentCallbacks
 import android.content.res.Configuration
+import com.icegps.multiclock.timer.TimerRuntime
 import com.icegps.multiclock.widget.DateRollScheduler
 import com.icegps.multiclock.widget.WidgetUpdater
 
@@ -15,6 +16,7 @@ class MultiClockApp : Application() {
         super.onCreate()
         AppLocale.syncFromPlatform(this)
         DateRollScheduler.schedule(this)
+        TimerRuntime.ensureScheduled(this)
         registerComponentCallbacks(object : ComponentCallbacks {
             override fun onConfigurationChanged(newConfig: Configuration) {
                 AppLocale.syncFromPlatform(this@MultiClockApp)

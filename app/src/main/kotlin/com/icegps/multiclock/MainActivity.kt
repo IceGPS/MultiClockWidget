@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.data.ClockSettings
+import com.icegps.multiclock.timer.TimerRuntime
 import com.icegps.multiclock.ui.MultiClockTheme
 import com.icegps.multiclock.ui.SettingsScreen
 import com.icegps.multiclock.widget.WidgetUpdater
@@ -65,12 +66,14 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+        consumeTimerNotificationPrompt(intent)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         publishConfigureResult(intent)
+        consumeTimerNotificationPrompt(intent)
     }
 
     override fun onResume() {
@@ -98,6 +101,15 @@ class MainActivity : AppCompatActivity() {
             this,
             Manifest.permission.POST_NOTIFICATIONS,
         ) == PackageManager.PERMISSION_GRANTED
+    }
+
+    private fun consumeTimerNotificationPrompt(intent: Intent) {
+        if (!intent.getBooleanExtra(TimerRuntime.EXTRA_REQUEST_NOTIFICATION, false)) return
+        intent.removeExtra(TimerRuntime.EXTRA_REQUEST_NOTIFICATION)
+        if (needsNotificationPermission() && !hasNotificationPermission()) {
+            onPermissionResult = {}
+            notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     private fun publishConfigureResult(intent: Intent) {

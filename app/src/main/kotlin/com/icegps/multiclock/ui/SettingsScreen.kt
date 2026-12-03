@@ -277,6 +277,8 @@ fun SettingsScreen(
                             Text(stringResource(R.string.notification))
                         }
                     }
+                    Spacer(Modifier.height(20.dp))
+                    TimerSettings(settings = settings, onSettings = onSettings, snackbarHostState = snackbarHostState)
                     Spacer(Modifier.height(24.dp))
                     SectionLabel(stringResource(R.string.home_screen_heading))
                     Text(

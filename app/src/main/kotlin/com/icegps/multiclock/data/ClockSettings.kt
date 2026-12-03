@@ -12,6 +12,14 @@ data class ClockSettings(
     val languageTag: String = AppLanguages.FOLLOW_SYSTEM,
     val dateStyle: DateStyle = DateStyle.ABBREVIATED,
     val showSeconds: Boolean = false,
+    val timerToolsEnabled: Boolean = true,
+    val countdownMinutes: Int = 5,
+    val countdownSeconds: Int = 0,
+    val pomodoroWorkMinutes: Int = 25,
+    val pomodoroBreakMinutes: Int = 5,
+    val pomodoroLongBreakMinutes: Int = 15,
+    val timerSoundEnabled: Boolean = true,
+    val alarmRingtoneUri: String = "",
 ) {
     fun zoneIdForClock(index: Int, systemZoneId: String): String {
         if (index <= 0) return systemZoneId
@@ -30,5 +38,9 @@ data class ClockSettings(
         )
 
         fun normalizeCount(count: Int): Int = if (count >= COUNT_FOUR) COUNT_FOUR else COUNT_TWO
+
+        fun normalizeMinutes(minutes: Int): Int = minutes.coerceIn(1, 180)
+
+        fun normalizeSeconds(seconds: Int): Int = seconds.coerceIn(0, 59)
     }
 }

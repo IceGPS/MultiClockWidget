@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.icegps.multiclock.AppLocale
+import com.icegps.multiclock.timer.TimerIntents
+import com.icegps.multiclock.timer.TimerRuntime
 
 /**
  * Class name is the widget's identity on the launcher. Do not rename it.
@@ -52,6 +54,7 @@ class ClockWidgetProvider : AppWidgetProvider() {
             Intent.ACTION_MY_PACKAGE_REPLACED,
             DateRollScheduler.ACTION_DATE_ROLL,
             -> WidgetUpdater.refreshAll(context)
+            TimerIntents.ACTION -> TimerRuntime.onIntent(context, intent)
             MIUI_APPWIDGET_UPDATE -> {
                 val ids = intent.getIntArrayExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS)
                 if (ids != null && ids.isNotEmpty()) {
