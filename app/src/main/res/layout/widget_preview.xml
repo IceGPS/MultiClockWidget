@@ -35,12 +35,13 @@
             android:textColor="@color/widget_time"
             android:textSize="28sp" />
 
-        <TextClock
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:format12Hour="M/d EEE"
-            android:format24Hour="M/d EEE"
+            android:ellipsize="end"
             android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/preview_date"
             android:textColor="@color/widget_date"
             android:textSize="12sp" />
     </LinearLayout>
@@ -78,14 +79,14 @@
             android:textSize="28sp"
             android:timeZone="Europe/London" />
 
-        <TextClock
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:format12Hour="M/d EEE"
-            android:format24Hour="M/d EEE"
+            android:ellipsize="end"
             android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/preview_date"
             android:textColor="@color/widget_date"
-            android:textSize="12sp"
-            android:timeZone="Europe/London" />
+            android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

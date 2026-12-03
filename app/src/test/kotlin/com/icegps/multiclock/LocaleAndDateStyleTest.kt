@@ -50,4 +50,13 @@ class LocaleAndDateStyleTest {
         assertEquals("zh-CN", AppLanguages.normalize("zh_CN"))
         assertEquals(AppLanguages.FOLLOW_SYSTEM, AppLanguages.normalize("fr"))
     }
+
+    @Test
+    fun chosenLanguageWinsOverTheSystemLocale() {
+        val system = java.util.Locale.ENGLISH
+        assertEquals(system, AppLanguages.localeFor(null, system))
+        assertEquals(system, AppLanguages.localeFor("", system))
+        assertEquals(java.util.Locale.forLanguageTag("zh-CN"), AppLanguages.localeFor("zh-CN", system))
+        assertEquals(java.util.Locale.ENGLISH, AppLanguages.localeFor("en", java.util.Locale.forLanguageTag("zh-CN")))
+    }
 }

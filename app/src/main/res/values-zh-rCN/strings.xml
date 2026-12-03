@@ -40,4 +40,5 @@
     <string name="cell_description">%1$s的时间</string>
     <string name="preview_city_local">本机</string>
     <string name="preview_city_other">伦敦</string>
+    <string name="preview_date">12月3日 周四</string>
 </resources>

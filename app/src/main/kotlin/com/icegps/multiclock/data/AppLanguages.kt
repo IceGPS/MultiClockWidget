@@ -16,6 +16,11 @@ object AppLanguages {
         Choice("zh-CN", "简体中文"),
     )
 
+    fun localeFor(tag: String?, system: Locale): Locale {
+        val normalized = normalize(tag)
+        return if (normalized.isEmpty()) system else Locale.forLanguageTag(normalized)
+    }
+
     fun normalize(tag: String?): String {
         if (tag.isNullOrBlank()) return FOLLOW_SYSTEM
         val locale = Locale.forLanguageTag(tag.replace('_', '-'))

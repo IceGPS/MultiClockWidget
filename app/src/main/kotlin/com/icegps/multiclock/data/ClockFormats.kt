@@ -16,4 +16,11 @@ object ClockFormats {
             if (style == DateStyle.FULL) "EEEE, MMMM d" else "EEE, MMM d"
         }
     }
+
+    /** Weekday and month names come from [locale], not from the device default. */
+    fun formatZoned(locale: Locale, pattern: String, zoneId: String, nowMillis: Long): String {
+        val formatter = android.icu.text.SimpleDateFormat(pattern, locale)
+        formatter.timeZone = android.icu.util.TimeZone.getTimeZone(zoneId)
+        return formatter.format(nowMillis)
+    }
 }

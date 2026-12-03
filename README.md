@@ -39,7 +39,7 @@ Simplified Chinese (`zh-Hans-CN`): city names and the weekday/date come from the
 - Clock 1 does not store a zone. Its `TextClock` has no time zone set, so it tracks the system zone inside the launcher even if this app’s process is frozen. The label is the zone’s city name (for example 上海 for `Asia/Shanghai`).
 - Clocks 2–4 are chosen from a searchable list of IANA zones. Names come from ICU exemplar cities in the current language, and search also matches the English city and the zone id.
 
-The time and the date are both `TextClock`s with that cell’s time zone. Android ticks them once a minute inside the launcher process. There is no repeating alarm. `updatePeriodMillis` is 0. The date line rolls over at midnight in that zone on the same minute tick that shows 00:00. Opening the app, changing a setting, or a time-zone / time / locale / date broadcast rewrites the city names and the format patterns.
+The time is a `TextClock`, so `HH:mm` ticks once a minute inside the launcher. The weekday and date are plain text formatted in this app, in the language you chose and in that city’s time zone. A `TextClock` date pattern would be formatted by the launcher’s locale, which ignored the in-app language. `updatePeriodMillis` is 0. A few seconds after the earliest next local midnight among the cities on the widget, an alarm redraws every widget and schedules the following midnight. Changing the language or the date format redraws them immediately, as do time, time-zone, locale, and date broadcasts, boot, and app update.
 
 Two clocks sit side by side. Four clocks are a 2×2 grid. If you squeeze the widget very narrow and tall, the cells stack vertically so a short cover-screen span can still be read. Drag the edges to resize. For four clocks, a taller widget (about 4×4) is more comfortable; a wide 4×2 still fits, with smaller type.
 
@@ -55,7 +55,7 @@ The debug APK is signed with the Android debug key. That is enough to install it
 4. Add the widget on the **inner screen**: pinch the home screen with two fingers (or long-press an empty area) → **小部件** → search **安卓小部件** / **Android widgets** → **世界时钟** / **World clocks** → drag it onto the home screen. You can also use **添加到桌面** inside the app when the launcher allows pinning.
 5. Drag the edges to resize. Tap the widget to change the number of clocks, the hour format, the language, the weekday and month format, or the cities.
 
-You do not need to turn off battery optimization. The clock ticks in the launcher via `TextClock`, so HyperOS freezing this app does not stop the time. If a **city name** is stale after you change language or fly to a new time zone, open the app once. The time on clock 1 is still the system time even in that case.
+You do not need to turn off battery optimization. The clock digits tick in the launcher via `TextClock`, so HyperOS freezing this app does not stop the time. The weekday line is drawn by the app, so it changes when the midnight alarm runs or when you open the app. The time on clock 1 is still the system time even if the app is frozen.
 
 ## Inner screen, cover screen, lock screen
 
@@ -115,4 +115,4 @@ app/build/outputs/apk/debug/app-debug.apk
 
 锁屏：澎湃 OS 不允许第三方锁屏小组件，Android 5 之后手机也不再支持 keyguard 小组件。锁屏请用系统时钟，或在应用里打开「锁屏通知」（默认关闭）。应用顶部本身也是一块实时的多城时钟。
 
-时钟用 `TextClock` 在桌面进程里自己走字，不设定时闹钟，不联网。在应用里改语言或星期格式后，所有小组件会马上刷新。如果是系统语言变了而城市名还没跟上，打开一次应用即可。第一格的时间即使应用被冻结也会跟着系统时区走。
+时间用 `TextClock` 在桌面进程里自己走字。星期和日期是应用按所选语言、用该城市自己的时区排好的文字，因为 `TextClock` 的星期会用桌面的系统语言。所有已选城市里，最早到达当地午夜后再过几秒，会刷新全部小组件并预约下一次。在应用里改语言或星期格式会立刻刷新。改时间、时区、系统语言、日期、开机和更新应用也会刷新。不联网。第一格的时间即使应用被冻结也会跟着系统时区走。
