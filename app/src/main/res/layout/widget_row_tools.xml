@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/widget_padding"
+        android:paddingVertical="@dimen/widget_padding_vertical">
+
+        <LinearLayout
+            android:id="@+id/slot0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical" />
+
+        <FrameLayout
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:layout_marginVertical="10dp"
+            android:background="@color/widget_divider" />
+
+        <LinearLayout
+            android:id="@+id/slot1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/tool_stopwatch"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|start"
+        android:alpha="0.45"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/tool_stopwatch"
+        android:padding="12dp"
+        android:src="@drawable/ic_tool_stopwatch"
+        android:tint="@color/widget_city" />
+
+    <ImageView
+        android:id="@+id/tool_pomodoro"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="top|end"
+        android:alpha="0.45"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/tool_pomodoro"
+        android:padding="12dp"
+        android:src="@drawable/ic_tool_pomodoro"
+        android:tint="@color/widget_city" />
+
+    <ImageView
+        android:id="@+id/tool_countdown"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom|start"
+        android:alpha="0.45"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/tool_countdown"
+        android:padding="12dp"
+        android:src="@drawable/ic_tool_hourglass"
+        android:tint="@color/widget_city" />
+
+    <ImageView
+        android:id="@+id/tool_settings"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="bottom|end"
+        android:alpha="0.45"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/tool_settings"
+        android:padding="12dp"
+        android:src="@drawable/ic_tool_gear"
+        android:tint="@color/widget_city" />
+</FrameLayout>

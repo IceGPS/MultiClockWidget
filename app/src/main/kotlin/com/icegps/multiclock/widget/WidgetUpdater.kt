@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Log
 import com.icegps.multiclock.data.ClockPreferences
 import com.icegps.multiclock.notify.ClockNotifier
+import com.icegps.multiclock.timer.TimerRuntime
 
 object WidgetUpdater {
     private const val TAG = "MultiClock"
@@ -31,6 +32,7 @@ object WidgetUpdater {
         options: Bundle? = null,
     ) {
         try {
+            TimerRuntime.reconcile(context)
             val span = options ?: manager.getAppWidgetOptions(appWidgetId)
             val views = ClockRemoteViews.build(context, span, appWidgetId)
             manager.updateAppWidget(appWidgetId, views)

@@ -15,6 +15,14 @@ object ClockPreferences {
     private const val KEY_LANGUAGE_APPLIED = "language_tag_applied"
     private const val KEY_DATE_STYLE = "date_style"
     private const val KEY_SHOW_SECONDS = "show_seconds"
+    private const val KEY_TIMER_TOOLS = "timer_tools"
+    private const val KEY_COUNTDOWN_MINUTES = "countdown_minutes"
+    private const val KEY_COUNTDOWN_SECONDS = "countdown_seconds"
+    private const val KEY_POMODORO_WORK = "pomodoro_work_minutes"
+    private const val KEY_POMODORO_BREAK = "pomodoro_break_minutes"
+    private const val KEY_POMODORO_LONG = "pomodoro_long_break_minutes"
+    private const val KEY_TIMER_SOUND = "timer_sound"
+    private const val KEY_ALARM_RINGTONE = "alarm_ringtone_uri"
 
     fun load(context: Context): ClockSettings {
         val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -32,6 +40,14 @@ object ClockPreferences {
             languageTag = AppLanguages.normalize(prefs.getString(KEY_LANGUAGE, null)),
             dateStyle = DateStyle.fromStored(prefs.getString(KEY_DATE_STYLE, null)),
             showSeconds = prefs.getBoolean(KEY_SHOW_SECONDS, false),
+            timerToolsEnabled = prefs.getBoolean(KEY_TIMER_TOOLS, true),
+            countdownMinutes = ClockSettings.normalizeMinutes(prefs.getInt(KEY_COUNTDOWN_MINUTES, 5)),
+            countdownSeconds = ClockSettings.normalizeSeconds(prefs.getInt(KEY_COUNTDOWN_SECONDS, 0)),
+            pomodoroWorkMinutes = ClockSettings.normalizeMinutes(prefs.getInt(KEY_POMODORO_WORK, 25)),
+            pomodoroBreakMinutes = ClockSettings.normalizeMinutes(prefs.getInt(KEY_POMODORO_BREAK, 5)),
+            pomodoroLongBreakMinutes = ClockSettings.normalizeMinutes(prefs.getInt(KEY_POMODORO_LONG, 15)),
+            timerSoundEnabled = prefs.getBoolean(KEY_TIMER_SOUND, true),
+            alarmRingtoneUri = prefs.getString(KEY_ALARM_RINGTONE, "").orEmpty(),
         )
     }
 
@@ -51,6 +67,14 @@ object ClockPreferences {
             .putString(KEY_LANGUAGE, AppLanguages.normalize(settings.languageTag))
             .putString(KEY_DATE_STYLE, settings.dateStyle.stored())
             .putBoolean(KEY_SHOW_SECONDS, settings.showSeconds)
+            .putBoolean(KEY_TIMER_TOOLS, settings.timerToolsEnabled)
+            .putInt(KEY_COUNTDOWN_MINUTES, ClockSettings.normalizeMinutes(settings.countdownMinutes))
+            .putInt(KEY_COUNTDOWN_SECONDS, ClockSettings.normalizeSeconds(settings.countdownSeconds))
+            .putInt(KEY_POMODORO_WORK, ClockSettings.normalizeMinutes(settings.pomodoroWorkMinutes))
+            .putInt(KEY_POMODORO_BREAK, ClockSettings.normalizeMinutes(settings.pomodoroBreakMinutes))
+            .putInt(KEY_POMODORO_LONG, ClockSettings.normalizeMinutes(settings.pomodoroLongBreakMinutes))
+            .putBoolean(KEY_TIMER_SOUND, settings.timerSoundEnabled)
+            .putString(KEY_ALARM_RINGTONE, settings.alarmRingtoneUri)
             .commit()
     }
 
