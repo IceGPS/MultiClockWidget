@@ -25,9 +25,15 @@ object ClockRemoteViews {
         val locale = context.resolvedClockLocale(settings.languageTag)
         val (widthDp, heightDp) = spanDp(context, options)
         val arrangement = LayoutPolicy.arrangement(settings.clockCount, widthDp, heightDp)
-        val sizes = LayoutPolicy.textSizes(settings.clockCount, arrangement, widthDp, heightDp)
+        val sizes = LayoutPolicy.textSizes(
+            settings.clockCount,
+            arrangement,
+            widthDp,
+            heightDp,
+            settings.showSeconds,
+        )
         val systemZone = ZoneCatalog.systemZoneId()
-        val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
+        val timePattern = ClockFormats.timePattern(locale, settings.use24Hour, settings.showSeconds)
         val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)
         val pending = openSettings(context, appWidgetId)
         val liftDate = settings.clockCount == ClockSettings.COUNT_FOUR

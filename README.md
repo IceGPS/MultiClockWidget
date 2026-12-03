@@ -32,6 +32,7 @@ Simplified Chinese (`zh-Hans-CN`): city names and the weekday/date come from the
 
 - Default is **2 clocks**. In the app, switch to **4**. Every placed widget updates immediately.
 - Default is **24-hour**. You can switch to **12-hour**. This is the app’s choice, not the system’s 12/24 setting.
+- **Show seconds** is off by default. Turning it on makes each `TextClock` use `HH:mm:ss` (or `h:mm:ss` with the 12-hour marker). The launcher ticks the seconds. The time type gets smaller only while seconds are on, so a four-clock cell still fits; turning seconds off restores the previous sizes.
 - Each cell is the city in small type, the time `HH:mm` in large type, then the weekday and date in small type.
 - **Language** defaults to **Follow system**, which uses the phone’s language. You can choose **English** or **简体中文** (the only languages with string resources; each is listed in its own name). Switching among those three redraws every widget immediately, including back to the phone language. The same choice is registered with Android’s per-app language settings.
 - **Weekday & month format** defaults to **Abbreviated** (`Thu, Dec 3`, `12月3日 周四`). **Full** uses the longer names (`Thursday, December 3`, `12月3日 星期四`). A long full line stays on one line and ellipsizes; the type sizes do not change.
@@ -105,7 +106,7 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ## 中文说明
 
-多城时钟是一个桌面小组件。默认 2 个时钟，可改为 4 个；默认 24 小时制，可改为 12 小时制。每一格上面是城市，中间是大号时间，下面是星期和日期。第一格永远是手机当前时区。其余城市在应用里搜索选择。**语言**默认**跟随系统**，用的是手机的系统语言。也可选手动的 **English** 和 **简体中文**（应用里已有字符串的语言，各自用自己的名字显示）。在这三项之间来回切换都会立刻刷新小组件，切回跟随系统会回到手机语言。这个选择同时写入 Android 的应用语言设置。**星期和月份格式**默认**缩写**（如 `Thu, Dec 3`、`12月3日 周四`），可改为**全称**（如 `Thursday, December 3`、`12月3日 星期四`）。全称太长时仍只显示一行并在末尾省略，字号不变。深色模式和 Android 12 以上的动态取色会跟着系统走。
+多城时钟是一个桌面小组件。默认 2 个时钟，可改为 4 个；默认 24 小时制，可改为 12 小时制。**显示秒**默认关闭。打开后时间是 `HH:mm:ss`（12 小时制为 `h:mm:ss` 加上下午），由桌面的 `TextClock` 每秒走字。只有打开秒时时间字号变小，关掉后恢复原来的大小。每一格上面是城市，中间是大号时间，下面是星期和日期。第一格永远是手机当前时区。其余城市在应用里搜索选择。**语言**默认**跟随系统**，用的是手机的系统语言。也可选手动的 **English** 和 **简体中文**（应用里已有字符串的语言，各自用自己的名字显示）。在这三项之间来回切换都会立刻刷新小组件，切回跟随系统会回到手机语言。这个选择同时写入 Android 的应用语言设置。**星期和月份格式**默认**缩写**（如 `Thu, Dec 3`、`12月3日 周四`），可改为**全称**（如 `Thursday, December 3`、`12月3日 星期四`）。全称太长时仍只显示一行并在末尾省略，字号不变。深色模式和 Android 12 以上的动态取色会跟着系统走。
 
 安装：把 `app-debug.apk` 拷到手机，在 **设置 → 隐私保护 → 特殊权限 → 安装未知应用** 里允许文件管理或浏览器安装，然后点安装。安全扫描出现时选择继续安装。
 

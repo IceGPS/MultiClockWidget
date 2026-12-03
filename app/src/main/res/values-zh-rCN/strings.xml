@@ -10,6 +10,7 @@
     <string name="hour_format">时间制</string>
     <string name="format_24">24 小时</string>
     <string name="format_12">12 小时</string>
+    <string name="show_seconds">显示秒</string>
     <string name="language">语言</string>
     <string name="language_system">跟随系统</string>
     <string name="date_style">星期和月份格式</string>

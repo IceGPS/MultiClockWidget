@@ -28,7 +28,7 @@ import com.icegps.multiclock.data.resolvedClockLocale
 fun ClockBoard(settings: ClockSettings, nowMillis: Long, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val locale = context.resolvedClockLocale(settings.languageTag)
-    val timePattern = ClockFormats.timePattern(locale, settings.use24Hour)
+    val timePattern = ClockFormats.timePattern(locale, settings.use24Hour, settings.showSeconds)
     val datePattern = ClockFormats.datePattern(locale, settings.dateStyle)
     val systemZone = ZoneCatalog.systemZoneId()
     Surface(

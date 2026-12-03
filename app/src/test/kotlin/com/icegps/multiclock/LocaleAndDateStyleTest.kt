@@ -23,6 +23,7 @@ class LocaleAndDateStyleTest {
         )
         assertEquals(AppLanguages.FOLLOW_SYSTEM, fresh.languageTag)
         assertEquals(DateStyle.ABBREVIATED, fresh.dateStyle)
+        assertEquals(false, fresh.showSeconds)
         assertEquals(AppLanguages.FOLLOW_SYSTEM, AppLanguages.normalize(null))
         assertEquals(AppLanguages.FOLLOW_SYSTEM, AppLanguages.normalize("  "))
         assertEquals(DateStyle.ABBREVIATED, DateStyle.fromStored(null))

@@ -14,6 +14,7 @@ object ClockPreferences {
     private const val KEY_LANGUAGE = "language_tag"
     private const val KEY_LANGUAGE_APPLIED = "language_tag_applied"
     private const val KEY_DATE_STYLE = "date_style"
+    private const val KEY_SHOW_SECONDS = "show_seconds"
 
     fun load(context: Context): ClockSettings {
         val prefs = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -30,6 +31,7 @@ object ClockPreferences {
             notificationEnabled = prefs.getBoolean(KEY_NOTIFICATION, false),
             languageTag = AppLanguages.normalize(prefs.getString(KEY_LANGUAGE, null)),
             dateStyle = DateStyle.fromStored(prefs.getString(KEY_DATE_STYLE, null)),
+            showSeconds = prefs.getBoolean(KEY_SHOW_SECONDS, false),
         )
     }
 
@@ -48,6 +50,7 @@ object ClockPreferences {
             .putBoolean(KEY_NOTIFICATION, settings.notificationEnabled)
             .putString(KEY_LANGUAGE, AppLanguages.normalize(settings.languageTag))
             .putString(KEY_DATE_STYLE, settings.dateStyle.stored())
+            .putBoolean(KEY_SHOW_SECONDS, settings.showSeconds)
             .commit()
     }
 
